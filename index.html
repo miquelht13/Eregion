@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eregion — drone simulation from design to flight report</title>
+  <meta name="description" content="Eregion designs a multirotor, builds its world from real terrain and buildings, and flies PX4 missions in Gazebo, ending each one with a flight report.">
+  <link rel="icon" href="assets/logo-anvil.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <a class="brand" href="#top" aria-label="Eregion, back to top">
+      <!-- Logo: anvil. -->
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <path fill="currentColor" d="M2 17 L20 13 H62 V25 H23 Z"/>
+        <path fill="currentColor" d="M25 29 H56 L49 38 V42 L62 50 V55 H18 V50 L31 42 V38 Z"/>
+      </svg>
+      <!-- Logo: two rings crossed in an X. To use it, comment out the anvil above and
+           uncomment this one (assets/logo-rings.svg is the same mark as a file).
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <clipPath id="rings-over"><rect x="25" y="12.8" width="14" height="14"/><rect x="25" y="37.2" width="14" height="14"/></clipPath>
+        </defs>
+        <g fill="none" stroke-width="5">
+          <ellipse cx="32" cy="32" rx="9" ry="29" transform="rotate(45 32 32)" stroke="currentColor"/>
+          <ellipse cx="32" cy="32" rx="9" ry="29" transform="rotate(-45 32 32)" stroke="#000" stroke-width="10"/>
+          <ellipse cx="32" cy="32" rx="9" ry="29" transform="rotate(-45 32 32)" stroke="currentColor"/>
+          <g clip-path="url(#rings-over)">
+            <ellipse cx="32" cy="32" rx="9" ry="29" transform="rotate(45 32 32)" stroke="#000" stroke-width="10"/>
+            <ellipse cx="32" cy="32" rx="9" ry="29" transform="rotate(45 32 32)" stroke="currentColor"/>
+          </g>
+        </g>
+      </svg>
+      -->
+      <span class="brand-word">Eregion</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#model">Model</a>
+      <a href="#world">World</a>
+      <a href="#flight">Flight</a>
+      <a href="#operations">Operations</a>
+      <a href="https://github.com/miquelht13/gazebo_uas_sim">Source</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <h1 class="hero-title">
+        <span class="line"><span>Design a drone.</span></span>
+        <span class="line"><span>Fly it over</span></span>
+        <span class="line"><span>the real world.</span></span>
+      </h1>
+      <p class="hero-lead">Eregion is a drone simulator. You design a multirotor, build a world from real terrain and buildings, plan a mission and fly it with PX4 in Gazebo. Every mission ends with a flight report.</p>
+      <figure class="hero-media">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="media/hero-poster.webp">
+          <img src="media/hero.gif" width="640" height="455" alt="A quadcopter flying a planned mission in the app's 3D view, its fences drawn as walls.">
+        </picture>
+        <figcaption>An x500 flying a planned mission between its fences. Captured from the app.</figcaption>
+      </figure>
+    </section>
+
+    <section class="flow" aria-labelledby="flow-title">
+      <h2 id="flow-title" class="visually-hidden">From design to report</h2>
+      <ol class="flow-steps">
+        <li><a href="#model"><span class="flow-n">01</span><span class="flow-name">Model</span><span class="flow-what">Design the airframe</span></a></li>
+        <li><a href="#world"><span class="flow-n">02</span><span class="flow-name">World</span><span class="flow-what">Build the flight area</span></a></li>
+        <li><a href="#flight"><span class="flow-n">03</span><span class="flow-name">Flight</span><span class="flow-what">Plan, tune and fly</span></a></li>
+        <li><a href="#operations"><span class="flow-n">04</span><span class="flow-name">Operations</span><span class="flow-what">Command and review</span></a></li>
+      </ol>
+    </section>
+
+    <section class="module" id="model" aria-labelledby="model-title">
+      <div class="module-text">
+        <h2 id="model-title"><span class="n">01</span>Model</h2>
+        <p class="lead">Design the airframe in the SDF Builder, or bring it in from CAD.</p>
+        <ul class="facts">
+          <li>Import STEP parts and meshes. Mass, centre of mass and inertia update as you build.</li>
+          <li>Thrust-to-weight and validation checks tell you whether the model can fly.</li>
+          <li>Starting PX4 gains are estimated from the design. The model goes to a library with its own PX4 airframe.</li>
+        </ul>
+      </div>
+      <figure class="module-media">
+        <a href="media/model.webp"><img src="media/model.webp" width="1600" height="960" loading="lazy" alt="The SDF Builder showing an x500 quadcopter with rotor thrust discs, the part tree and mass properties."></a>
+      </figure>
+    </section>
+
+    <section class="module" id="world" aria-labelledby="world-title">
+      <div class="module-text">
+        <h2 id="world-title"><span class="n">02</span>World</h2>
+        <p class="lead">Pick a point on the map and Eregion builds the Gazebo world around it.</p>
+        <ul class="facts">
+          <li>Terrain from 30 m SRTM or Copernicus elevation data.</li>
+          <li>OpenStreetMap buildings, raised to their heights as one mesh the drone can collide with.</li>
+          <li>Wind speed and direction act on the vehicle during the flight.</li>
+        </ul>
+      </div>
+      <figure class="module-media">
+        <a href="media/world.webp"><img src="media/world.webp" width="1600" height="960" loading="lazy" alt="The World screen: a map of Castelldefels with the start position pinned, and wind and gravity settings."></a>
+      </figure>
+    </section>
+
+    <section class="module module-wide" id="flight" aria-labelledby="flight-title">
+      <div class="module-text">
+        <h2 id="flight-title"><span class="n">03</span>Flight</h2>
+        <p class="lead">Plan the mission, start the simulation and tune the controller, all from one strip.</p>
+      </div>
+
+      <div class="sub">
+        <div class="sub-text">
+          <h3>Mission planning</h3>
+          <p>Lay out the flight on satellite imagery, phase by phase.</p>
+          <ul class="facts">
+            <li>Takeoff, waypoints, survey sweeps over a polygon, deliveries that land and climb again, then return or land.</li>
+            <li>Inclusion and exclusion fences, as polygons or circles, with the action to take on a breach.</li>
+            <li>Checks run as you edit and flag any point outside a fence before you fly.</li>
+          </ul>
+        </div>
+        <figure class="sub-media">
+          <a href="media/mission.webp"><img src="media/mission.webp" width="1600" height="960" loading="lazy" alt="The mission planner: five phases listed on the left, the route and fences on satellite imagery, and the 3D view on the right."></a>
+        </figure>
+      </div>
+
+      <div class="sub">
+        <div class="sub-text">
+          <h3>Simulation</h3>
+          <p>Start runs Gazebo, PX4 and MAVROS together. The 3D view follows the drone over real terrain, with the route coloured by phase and the fences drawn as walls.</p>
+        </div>
+        <figure class="sub-media">
+          <a href="media/simulate.webp"><img src="media/simulate.webp" width="1166" height="828" loading="lazy" alt="The 3D view from above the drone as it passes over an exclusion fence, drawn as a red cylinder."></a>
+          <figcaption>Passing over an exclusion fence, drawn as a red wall.</figcaption>
+        </figure>
+      </div>
+
+      <div class="sub">
+        <div class="sub-text">
+          <h3>PID tuning</h3>
+          <p>Tune roll, pitch, yaw, altitude and horizontal control while the drone flies.</p>
+          <ul class="facts">
+            <li>Each gain shows its default. Reset goes back to PX4's defaults or to the gains estimated from the design.</li>
+            <li>Setpoint and response are charted side by side.</li>
+            <li>Save tuned gains as profiles. Every run starts from the airframe's defaults.</li>
+          </ul>
+        </div>
+        <figure class="sub-media">
+          <a href="media/pid.webp"><img src="media/pid.webp" width="1600" height="960" loading="lazy" alt="The PID Tuning tab: roll attitude and rate gains with sliders, and setpoint against response charts."></a>
+        </figure>
+      </div>
+    </section>
+
+    <section class="module module-wide" id="operations" aria-labelledby="operations-title">
+      <div class="module-text">
+        <h2 id="operations-title"><span class="n">04</span>Operations</h2>
+        <p class="lead">Take over during the mission, then read what happened.</p>
+      </div>
+
+      <div class="sub">
+        <div class="sub-text">
+          <h3>Live</h3>
+          <p>Hold, return, land or resume the mission from one column. Altitude, speed and battery are charted for the last three minutes.</p>
+        </div>
+        <figure class="sub-media">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="media/live-poster.webp">
+            <img src="media/live.gif" width="800" height="480" loading="lazy" alt="The Live screen during a return to launch: control buttons, the 3D view and telemetry charts updating.">
+          </picture>
+        </figure>
+      </div>
+
+      <div class="sub">
+        <div class="sub-text">
+          <h3>Flight reports</h3>
+          <p>Every mission is recorded from Start Mission until the drone is back on the ground, and written up as a PDF.</p>
+          <ul class="facts">
+            <li>The ground track over satellite imagery, marked where the flight mode changed.</li>
+            <li>Altitude, speed and battery charts with each mission phase shaded.</li>
+            <li>The mission in 3D over the terrain, with its fences.</li>
+          </ul>
+        </div>
+        <div class="pages">
+          <a href="media/report-track.webp"><img src="media/report-track.webp" width="910" height="1286" loading="lazy" alt="Report page one: outcome, duration, maximum altitude and speed, and the ground track over satellite imagery."></a>
+          <a href="media/report-charts.webp"><img src="media/report-charts.webp" width="910" height="1286" loading="lazy" alt="Report page two: telemetry charts with mission phases shaded."></a>
+          <a href="media/report-3d.webp"><img src="media/report-3d.webp" width="910" height="1286" loading="lazy" alt="Report page five: the mission route and fences in 3D over the terrain."></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack" aria-labelledby="stack-title">
+      <h2 id="stack-title">Built on</h2>
+      <dl class="stack-list">
+        <div><dt>Autopilot</dt><dd>PX4 v1.18, software in the loop</dd></div>
+        <div><dt>Simulator</dt><dd>Gazebo Harmonic, headless</dd></div>
+        <div><dt>Bridge</dt><dd>ROS 2 Humble and MAVROS</dd></div>
+        <div><dt>Backend</dt><dd>Python and FastAPI</dd></div>
+        <div><dt>Interface</dt><dd>Electron or any browser, with Cesium and Leaflet</dd></div>
+        <div><dt>Hardware</dt><dd>Developed and run on an NVIDIA Jetson</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <svg class="foot-mark" viewBox="0 0 64 64" aria-hidden="true">
+      <path fill="currentColor" d="M2 17 L20 13 H62 V25 H23 Z"/>
+      <path fill="currentColor" d="M25 29 H56 L49 38 V42 L62 50 V55 H18 V50 L31 42 V38 Z"/>
+    </svg>
+    <p>Every image on this page was captured from the running app.</p>
+    <a href="https://github.com/miquelht13/gazebo_uas_sim">View the source on GitHub</a>
+  </footer>
+</body>
+</html>
