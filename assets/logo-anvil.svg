@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Eregion">
+  <!-- Anvil, built from flat planes split by one forging line. -->
+  <path fill="currentColor" d="M2 17 L20 13 H62 V25 H23 Z"/>
+  <path fill="currentColor" d="M25 29 H56 L49 38 V42 L62 50 V55 H18 V50 L31 42 V38 Z"/>
+</svg>
