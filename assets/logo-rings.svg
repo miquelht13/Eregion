@@ -14,4 +14,4 @@
   <!-- where the rising ring passes over: cut the falling ring, then redraw the rising one -->
   <g clip-path="url(#cross-halo)"><ellipse cx="32" cy="32" rx="9" ry="29" transform="rotate(45 32 32)" fill="none" stroke="var(--logo-bg, #000)" stroke-width="12"/></g>
   <g clip-path="url(#cross-ring)"><use href="#ring-a" xlink:href="#ring-a"/></g>
-<svg>
+</svg>
